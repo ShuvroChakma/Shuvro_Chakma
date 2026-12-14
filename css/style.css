@@ -1016,3 +1016,16 @@ input, textarea, select { font-family: inherit; }
 .diary-end p { margin-bottom: 14px; font-weight: 600; }
 =======
 >>>>>>> 15ca937d3cb51cc4f056cdeea2eb5aa802fc7399
+.diary-article p,
+.diary-article li {
+  text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 520px) {
+  .diary-article p,
+  .diary-article li {
+    text-align: left;
+    hyphens: manual;
+  }
+}
