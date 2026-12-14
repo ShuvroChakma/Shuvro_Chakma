@@ -981,3 +981,35 @@ input, textarea, select { font-family: inherit; }
   border-color: #F3C6C0;
   color: #C0392B;
 }
+
+/* ---- Journal ---- */
+.journal-list { max-width: 720px; }
+.journal-entry { border-left: 2px solid var(--accent-soft); padding: 2px 0 2px 22px; margin-bottom: 34px; }
+.journal-entry h2 { font-family: var(--font-display); font-size: 1.3rem; margin: 10px 0 8px; }
+.journal-entry p { color: var(--text-muted); line-height: 1.7; }
+
+
+/* ---- Skill chips (replaces percentage bars) ---- */
+.skill-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+.skill-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 7px 16px; font-size: 0.9rem; }
+
+/* ---- Diary page ---- */
+.diary-layout { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 56px; align-items: start; }
+.diary-toc { position: sticky; top: calc(var(--nav-height) + 24px); font-size: 0.9rem; max-height: calc(100vh - var(--nav-height) - 48px); overflow-y: auto; }
+.diary-toc-title { font-family: var(--font-display); font-weight: 600; margin-bottom: 10px; }
+.diary-toc a { display: block; padding: 6px 0 6px 14px; border-left: 2px solid var(--border); color: var(--text-muted); }
+.diary-toc a:hover { color: var(--accent-dark); }
+.diary-toc a.active { border-left-color: var(--accent); color: var(--accent-dark); font-weight: 600; }
+.diary-article { max-width: 720px; font-size: 1.05rem; line-height: 1.8; }
+.diary-article h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.25; margin: 56px 0 16px; scroll-margin-top: 96px; }
+.diary-article h2:first-child { margin-top: 0; }
+.diary-article h3 { font-family: var(--font-display); font-size: 1.2rem; margin: 34px 0 10px; }
+.diary-article p { margin-bottom: 16px; }
+.diary-article ul, .diary-article ol { margin: 0 0 18px 22px; }
+.diary-article li { margin-bottom: 8px; }
+.diary-article a { color: var(--accent-dark); text-decoration: underline; }
+.diary-article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 22px 0; font-size: 0.95rem; }
+.diary-article th, .diary-article td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.diary-article th { background: var(--accent-light); font-weight: 600; }
+.diary-end { margin-top: 56px; padding: 26px; background: var(--accent-light); border-radius: var(--radius-md); }
+.diary-end p { margin-bottom: 14px; font-weight: 600; }

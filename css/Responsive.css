@@ -4,6 +4,8 @@
 
 /* ---- Large tablets / small laptops ---- */
 @media (max-width: 960px) {
+  .diary-layout { grid-template-columns: 1fr; gap: 28px; }
+  .diary-toc { position: static; max-height: none; }
   .hero .container { grid-template-columns: 1fr; gap: 44px; }
   .terminal { order: -1; transform: rotate(0deg); max-width: 480px; width: 100%; margin: 0 auto; }
   .about-grid { grid-template-columns: 1fr; }

@@ -9,7 +9,7 @@
 var PortfolioProjects = (function () {
   "use strict";
 
-  var STORAGE_KEY = "portfolio_projects";
+  var STORAGE_KEY = "portfolio_projects_v2";
 
   /* Default projects — used the first time the site loads,
      before any admin edits exist in localStorage. Mirrors
@@ -32,7 +32,7 @@ var PortfolioProjects = (function () {
       challenges: "Coordinating consistent data flow and routing across two very different experiences — a public storefront and an internal admin dashboard — while keeping the codebase maintainable.",
       solutions: "Used TanStack Router's nested routes and loaders alongside well-defined TypeScript interfaces, and documented API data structures clearly to reduce integration errors and improve team communication.",
       image: "",
-      liveUrl: "#",
+      liveUrl: "https://nazumeahjewellers.com",
       githubUrl: "#"
     },
     {
@@ -89,7 +89,7 @@ var PortfolioProjects = (function () {
       challenges: "Balancing a visually polished, marketing-ready design with fast load times and mobile responsiveness inside a page-builder workflow.",
       solutions: "Built the page from reusable Elementor components and layouts, tuning sections for both visual polish and responsiveness to support the client's presentation and marketing goals.",
       image: "",
-      liveUrl: "#",
+      liveUrl: "https://coredhaka.com",
       githubUrl: "#"
     },
     {
@@ -108,6 +108,25 @@ var PortfolioProjects = (function () {
       challenges: "Translating business requirements into a page structure that supports marketing and lead-generation goals without overcomplicating navigation.",
       solutions: "Mapped business requirements directly to visually clear Elementor sections, prioritizing intuitive navigation and mobile compatibility throughout.",
       image: "",
+      liveUrl: "https://nstradingbd.net",
+      githubUrl: "#"
+    },
+    {
+      id: "proj-6",
+      title: "Green Lounge Dhaka — Social Media Content",
+      category: "Marketing",
+      summary: "Captions and copy for a three-branch restaurant, planned around seasons, trends and festivals.",
+      description: "Wrote captions and copy for the social media promotions of a restaurant with three branches, and handled customer queries through Meta's tools. The wider team ran the ads, and content was planned around trends, seasonal cravings and festivals such as Eid.",
+      tech: ["Copywriting", "Canva", "Meta Business Suite", "Customer messaging"],
+      features: [
+        "Captions and copy for social media promotions",
+        "Content planned around seasons, trends and Eid",
+        "A separate tone for each of the three branches under one brand",
+        "Replies to customer comments and messages"
+      ],
+      challenges: "Keeping three branches distinct while still sounding like one brand.",
+      solutions: "Agreed what stays the same across branches (name, colors and the idea of a calm green escape) and let each branch have its own location, atmosphere and small stories.",
+      image: "",
       liveUrl: "#",
       githubUrl: "#"
     }
@@ -120,13 +139,14 @@ var PortfolioProjects = (function () {
     } catch (e) {
       console.warn("Could not read stored projects, using defaults.", e);
     }
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_PROJECTS));
     return DEFAULT_PROJECTS.slice();
   }
 
   function saveProjects(list) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
   }
+
+  function hasUrl(u) { return u && u !== "#"; }
 
   function categoryClass(cat) {
     return cat.toLowerCase().replace(/\s+/g, "-");
@@ -157,8 +177,8 @@ var PortfolioProjects = (function () {
           '<div class="project-tech">' + techChips + '</div>' +
           '<button type="button" class="project-more" data-open-project="' + escapeHtml(p.id) + '">View full details →</button>' +
           '<div class="project-actions">' +
-            '<a class="btn btn-outline btn-sm" href="' + escapeHtml(p.liveUrl || "#") + '" target="_blank" rel="noopener">Live Demo</a>' +
-            '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(p.githubUrl || "#") + '" target="_blank" rel="noopener">GitHub</a>' +
+            (hasUrl(p.liveUrl) ? '<a class="btn btn-outline btn-sm" href="' + escapeHtml(p.liveUrl) + '" target="_blank" rel="noopener">Live Demo</a>' : '') +
+            (hasUrl(p.githubUrl) ? '<a class="btn btn-ghost btn-sm" href="' + escapeHtml(p.githubUrl) + '" target="_blank" rel="noopener">GitHub</a>' : '') +
           '</div>' +
         '</div>' +
       '</article>'
@@ -201,6 +221,8 @@ var PortfolioProjects = (function () {
     var repoBtn = overlay.querySelector("[data-modal-repo]");
     liveBtn.href = project.liveUrl || "#";
     repoBtn.href = project.githubUrl || "#";
+    liveBtn.style.display = hasUrl(project.liveUrl) ? "" : "none";
+    repoBtn.style.display = hasUrl(project.githubUrl) ? "" : "none";
 
     overlay.classList.add("open");
     overlay.setAttribute("aria-hidden", "false");
@@ -267,7 +289,9 @@ var PortfolioProjects = (function () {
   function initFeaturedProjects(limit) {
     var gridEl = document.querySelector("[data-featured-grid]");
     if (!gridEl) return;
-    var projects = getProjects().slice(0, limit || 3);
+    var all = getProjects();
+    var picks = ["proj-1", "proj-4", "proj-6"].map(function (id) { return all.find(function (p) { return p.id === id; }); }).filter(Boolean);
+    var projects = picks.length ? picks : all.slice(0, limit || 3);
     renderGrid(gridEl, projects, "No projects added yet — check back soon!");
     initModalHandlers(getProjects());
   }
