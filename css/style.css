@@ -1008,7 +1008,7 @@ input, textarea, select { font-family: inherit; }
 .diary-article p { margin-bottom: 16px; }
 .diary-article ul, .diary-article ol { margin: 0 0 18px 22px; }
 .diary-article li { margin-bottom: 8px; }
-.diary-article a { color: var(--accent-dark); text-decoration: underline; }
+.diary-article a:not(.btn) { color: var(--accent-dark); text-decoration: underline; }
 .diary-article table { display: block; overflow-x: auto; border-collapse: collapse; margin: 22px 0; font-size: 0.95rem; }
 .diary-article th, .diary-article td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .diary-article th { background: var(--accent-light); font-weight: 600; }
