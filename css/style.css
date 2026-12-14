@@ -981,6 +981,7 @@ input, textarea, select { font-family: inherit; }
   border-color: #F3C6C0;
   color: #C0392B;
 }
+<<<<<<< HEAD
 
 /* ---- Journal ---- */
 .journal-list { max-width: 720px; }
@@ -1013,3 +1014,5 @@ input, textarea, select { font-family: inherit; }
 .diary-article th { background: var(--accent-light); font-weight: 600; }
 .diary-end { margin-top: 56px; padding: 26px; background: var(--accent-light); border-radius: var(--radius-md); }
 .diary-end p { margin-bottom: 14px; font-weight: 600; }
+=======
+>>>>>>> 15ca937d3cb51cc4f056cdeea2eb5aa802fc7399
